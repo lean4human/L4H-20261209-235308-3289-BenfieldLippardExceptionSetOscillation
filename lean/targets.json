@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-235308-3289-BenfieldLippardExceptionSetOscillation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer exponent $k\\ge 2$ and positive integer $j$, define the set of positive exceptional offsets\n$$\nE_{j,k}=\\{s\\in\\mathbb{Z}_{>0}:\\nexists (a_1,\\ldots,a_j)\\in\\mathbb{Z}_{>0}^j,\\ j+s=\\sum_{i=1}^j a_i^k\\}.\n$$\nThe bases may repeat. The paper denotes the eventual stable value of these sets by $B_k$.\n\nProve or disprove that there exist finite sets $B_k$ for all $k\\ge2$, with $E_{j,k}=B_k$ for all $j\\ge J_k$ for some positive integer $J_k$ depending on $k$, such that the sequence $|B_2|,|B_3|,\\ldots$ never becomes monotone. The non-monotonicity requirement means that for every integer $N\\ge2$, there are integers $r,d\\ge N$ satisfying\n$$\n|B_r|<|B_{r+1}|,\\qquad |B_{d+1}|<|B_d|.\n$$",
+          "title": "Benfield–Lippard Conjecture 10.5 on oscillation of stable exception-set sizes",
+          "value": "The conjecture describes the behavior of the stable missing-offset counts as the exponent grows. It asserts that every tail of these counts contains both a strict increase and a strict decrease."
+        },
+        "zh": {
+          "statement": "对每个整数指数 $k\\ge2$ 和正整数 $j$，定义正偏移例外集\n$$\nE_{j,k}=\\{s\\in\\mathbb{Z}_{>0}:\\nexists (a_1,\\ldots,a_j)\\in\\mathbb{Z}_{>0}^j,\\ j+s=\\sum_{i=1}^j a_i^k\\}.\n$$\n底数允许重复。原论文将这些集合最终稳定后的值记为 $B_k$。\n\n证明或否证如下命题。对所有 $k\\ge2$ 都存在有限集 $B_k$，使得当 $j\\ge J_k$（其中 $J_k$ 是依赖于 $k$ 的正整数）时，总有 $E_{j,k}=B_k$，且序列 $|B_2|,|B_3|,\\ldots$ 永远不会变为单调。这里的非单调性要求是，对每个整数 $N\\ge2$，都存在整数 $r,d\\ge N$，满足\n$$\n|B_r|<|B_{r+1}|,\\qquad |B_{d+1}|<|B_d|.\n$$",
+          "title": "Benfield–Lippard 猜想 10.5：稳定例外集基数的振荡",
+          "value": "猜想刻画指数增大时稳定缺失偏移集的基数变化，断言任一尾部中都出现严格上升和严格下降。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brennan Benfield",
+          "Oliver Lippard"
+        ],
+        "locator": "arXiv:2404.08193v2, §10.1, printed p. 10, Conjecture 10.5.",
+        "path": "README.md",
+        "prior_credit": "Brennan Benfield and Oliver Lippard state Conjecture 10.5 in the cited version. Zenkin’s cofiniteness result is cited as Theorem 1.1. The TrureTuring theorem BenfieldLippard.conjecture_10_5 at revision b253d330cf4d798996da941c53ba792e34f46e40 establishes finite stabilization and both adjacent changes in every tail.",
+        "revision": "35c21d472fc8e008daafdec9adaa85cd88022f89",
+        "sha256": "2920bfeb03603b0ec6e639f8439c9e594763b608d9c6a4b189c32c7748ae73d0"
+      },
+      "state": "preparing",
+      "target_digest": "935ca4b1e8505e9b8b6e3d56bedf28cfa2e6102483d850f44a91049aaa82e8ba"
+    }
+  }
 }
