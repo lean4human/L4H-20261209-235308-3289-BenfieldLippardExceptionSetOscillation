@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer exponent $k\\ge 2$ and positive integer $j$, define the set of positive exceptional offsets\n$$\nE_{j,k}=\\{s\\in\\mathbb{Z}_{>0}:\\nexists (a_1,\\ldots,a_j)\\in\\mathbb{Z}_{>0}^j,\\ j+s=\\sum_{i=1}^j a_i^k\\}.\n$$\nThe bases may repeat. The paper denotes the eventual stable value of these sets by $B_k$.",
+      "id": "positive-exception-offsets",
+      "lean_fragment": "{s : ℕ | 0 < s ∧\n            ¬ (∃ f : Fin j → ℕ, (∀ i, 0 < f i) ∧ j + s = ∑ i, f i ^ k)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that there exist finite sets $B_k$ for all $k\\ge2$, with $E_{j,k}=B_k$ for all $j\\ge J_k$ for some positive integer $J_k$ depending on $k$",
+      "id": "finite-stabilization",
+      "lean_fragment": "∃ B : ℕ → Set ℕ,\n      (∀ k : ℕ, 2 ≤ k → (B k).Finite ∧\n        ∃ J : ℕ, 1 ≤ J ∧ ∀ j : ℕ, J ≤ j →\n          B k = {s : ℕ | 0 < s ∧\n            ¬ (∃ f : Fin j → ℕ, (∀ i, 0 < f i) ∧ j + s = ∑ i, f i ^ k)})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that the sequence $|B_2|,|B_3|,\\ldots$ never becomes monotone. The non-monotonicity requirement means that for every integer $N\\ge2$, there are integers $r,d\\ge N$ satisfying\n$$\n|B_r|<|B_{r+1}|,\\qquad |B_{d+1}|<|B_d|.\n$$",
+      "id": "every-tail-rise",
+      "lean_fragment": "∀ N : ℕ, 2 ≤ N →\n        (∃ r : ℕ, N ≤ r ∧ (B r).ncard < (B (r + 1)).ncard)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that the sequence $|B_2|,|B_3|,\\ldots$ never becomes monotone. The non-monotonicity requirement means that for every integer $N\\ge2$, there are integers $r,d\\ge N$ satisfying\n$$\n|B_r|<|B_{r+1}|,\\qquad |B_{d+1}|<|B_d|.\n$$",
+      "id": "every-tail-fall",
+      "lean_fragment": "(∃ d : ℕ, N ≤ d ∧ (B (d + 1)).ncard < (B d).ncard)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-35c21d472fc8e008daafdec9adaa85cd88022f89",
+  "reading": {
+    "en": {
+      "contribution": "The target spells out the eventual finite offset sets and formalizes the absence of a monotone tail through one strict adjacent rise and one strict adjacent fall beyond every cutoff. The cited fixed TrureTuring theorem supplies a proof of the entire proposition.",
+      "credit": "Brennan Benfield and Oliver Lippard posed Conjecture 10.5 in the cited 2025 version. The paper attributes cofiniteness of exact-length positive power representations to Zenkin in Theorem 1.1 and states stabilization in Section 10.2. The formal solution is credited to TrureTuring at the specified revision.",
+      "motivation": "Exact-length positive power representations lead to missing positive offsets whose sets stabilize for each exponent. The conjecture asks how the cardinalities of the stable sets vary as the exponent increases.",
+      "statement": "For each integer exponent $k\\ge 2$ and positive integer $j$, define the set of positive exceptional offsets\n$$\nE_{j,k}=\\{s\\in\\mathbb{Z}_{>0}:\\nexists (a_1,\\ldots,a_j)\\in\\mathbb{Z}_{>0}^j,\\ j+s=\\sum_{i=1}^j a_i^k\\}.\n$$\nThe bases may repeat. The paper denotes the eventual stable value of these sets by $B_k$.\n\nProve or disprove that there exist finite sets $B_k$ for all $k\\ge2$, with $E_{j,k}=B_k$ for all $j\\ge J_k$ for some positive integer $J_k$ depending on $k$, such that the sequence $|B_2|,|B_3|,\\ldots$ never becomes monotone. The non-monotonicity requirement means that for every integer $N\\ge2$, there are integers $r,d\\ge N$ satisfying\n$$\n|B_r|<|B_{r+1}|,\\qquad |B_{d+1}|<|B_d|.\n$$",
+      "title": "Benfield–Lippard Conjecture 10.5 on oscillation of stable exception-set sizes"
+    },
+    "zh": {
+      "contribution": "形式化陈述明确要求每个指数对应的有限正偏移例外集最终稳定，并将任一尾部不单调表述为每个截断点之后同时存在严格相邻上升和严格相邻下降。固定版本的 TrureTuring 定理证明整个命题。",
+      "credit": "Brennan Benfield 与 Oliver Lippard 在所引 2025 年版本中提出猜想 10.5。论文定理 1.1 将固定项数足够大时的余有限性归于 Zenkin，第 10.2 节说明例外集最终稳定。形式化解答采用所指固定提交的 TrureTuring 定理。",
+      "motivation": "对固定指数，恰好指定项数的正整数幂表示产生缺失的正偏移集，随项数增加最终稳定。猜想研究这些稳定集合的基数如何随指数增大而变化。",
+      "statement": "对每个整数指数 $k\\ge2$ 和正整数 $j$，定义正偏移例外集\n$$\nE_{j,k}=\\{s\\in\\mathbb{Z}_{>0}:\\nexists (a_1,\\ldots,a_j)\\in\\mathbb{Z}_{>0}^j,\\ j+s=\\sum_{i=1}^j a_i^k\\}.\n$$\n底数允许重复。原论文将这些集合最终稳定后的值记为 $B_k$。\n\n证明或否证如下命题。对所有 $k\\ge2$ 都存在有限集 $B_k$，使得当 $j\\ge J_k$（其中 $J_k$ 是依赖于 $k$ 的正整数）时，总有 $E_{j,k}=B_k$，且序列 $|B_2|,|B_3|,\\ldots$ 永远不会变为单调。这里的非单调性要求是，对每个整数 $N\\ge2$，都存在整数 $r,d\\ge N$，满足\n$$\n|B_r|<|B_{r+1}|,\\qquad |B_{d+1}|<|B_d|.\n$$",
+      "title": "Benfield–Lippard 猜想 10.5：稳定例外集基数的振荡"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-235308-3289-BenfieldLippardExceptionSetOscillation",
+  "review_scope": {
+    "boundary_cases": "The exponent and cutoff two are included, and J may equal one. At every positive length, offset zero corresponds to the all-ones representation, while smaller raw integers cannot be formed by j positive powers. The positive-offset domain therefore agrees with Section 10.2.",
+    "correspondence": {
+      "conclusion": "The proposition asserts that every tail has a strict adjacent rise and a strict adjacent fall in the cardinalities of the same stable sets. Both witnesses may depend on the cutoff and may occur at distinct indices.",
+      "correspondence": "Section 10.2 defines B_k as the eventual constant value of the positive shifted exception sets. This yields equality with the comprehended set in the target. A tail is nondecreasing precisely when it has no adjacent fall, and nonincreasing precisely when it has no adjacent rise. The two existential strict inequalities capture the full negative statement about monotone tails.",
+      "definitions": "The set comprehended in the Lean target is the set of strictly positive natural offsets s for which j+s has no representation by j positive integer kth powers. Its eventual stable value is B k and ncard is its cardinality on finite sets.",
+      "hypotheses": "All indices are natural numbers. Exponents and tail cutoffs start at two, the length threshold is positive and every length at least that threshold is covered. Each base is positive and repetition is permitted. Existence of the finite stable sets is part of the proposition.",
+      "reviewer": "site-review-lPR8vs4XmDKBrdZ_WyriJMoowdfCUR1vAnVjOKQYNlg",
+      "scope": "The target covers the full Conjecture 10.5 for every exponent at least two, with the eventual finite sets made explicit as in Section 10.2. Other predictions on maximum elements, cardinality ratios, parity, residual sets and g(1,k) have separate source locations.",
+      "source_statement": "Conjecture 10.5 in Section 10.1, printed page 10, states that the sequence of sizes of B_k for k = 2, 3, ... never becomes monotone. Section 1, page 2, and Section 10.2, page 11, supply the exact-length representation and eventual positive-offset definitions."
+    },
+    "dependencies": "The target uses Mathlib natural numbers, Fin, finite sums, sets, finiteness and natural cardinality. The paper cites Zenkin for eventual cofiniteness and uses the descending offset sets in Section 10.2. The existing proof adapter cites the fixed TrureTuring theorem whose proposition is textually identical to the frozen target body.",
+    "domains": "Natural numbers model the positive integer bases and offsets using explicit positivity, and model lengths and exponents using their lower bounds. Fin j indexes exactly j terms and Set.ncard counts the elements of each finite B k.",
+    "nonvacuity": "The domains contain admissible indices starting at two and lengths starting at one. The representation by j copies of one exists at raw value j, and the existence of finite stable sets is asserted as a conjunct, so neither tail condition is contingent on an arbitrary empty hypothesis.",
+    "preparer": "site-publication-35c21d472fc8e008daafdec9adaa85cd88022f89",
+    "reviewer": "site-review-lPR8vs4XmDKBrdZ_WyriJMoowdfCUR1vAnVjOKQYNlg",
+    "source_sha256": "2920bfeb03603b0ec6e639f8439c9e594763b608d9c6a4b189c32c7748ae73d0",
+    "target_digest": "935ca4b1e8505e9b8b6e3d56bedf28cfa2e6102483d850f44a91049aaa82e8ba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brennan Benfield",
+      "Oliver Lippard"
+    ],
+    "locator": "arXiv:2404.08193v2, §10.1, printed p. 10, Conjecture 10.5.",
+    "path": "README.md",
+    "prior_credit": "Brennan Benfield and Oliver Lippard state Conjecture 10.5 in the cited version. Zenkin’s cofiniteness result is cited as Theorem 1.1. The TrureTuring theorem BenfieldLippard.conjecture_10_5 at revision b253d330cf4d798996da941c53ba792e34f46e40 establishes finite stabilization and both adjacent changes in every tail.",
+    "revision": "35c21d472fc8e008daafdec9adaa85cd88022f89",
+    "sha256": "2920bfeb03603b0ec6e639f8439c9e594763b608d9c6a4b189c32c7748ae73d0"
+  },
+  "source_digest": "2920bfeb03603b0ec6e639f8439c9e594763b608d9c6a4b189c32c7748ae73d0",
+  "sources": {
+    "README.md": {
+      "sha256": "2920bfeb03603b0ec6e639f8439c9e594763b608d9c6a4b189c32c7748ae73d0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Benfield–Lippard Conjecture 10.5, arXiv:2404.08193v2, p. 10. -/\ndef wishpool_target_prop : Prop :=\n    ∃ B : ℕ → Set ℕ,\n      (∀ k : ℕ, 2 ≤ k → (B k).Finite ∧\n        ∃ J : ℕ, 1 ≤ J ∧ ∀ j : ℕ, J ≤ j →\n          B k = {s : ℕ | 0 < s ∧\n            ¬ (∃ f : Fin j → ℕ, (∀ i, 0 < f i) ∧ j + s = ∑ i, f i ^ k)}) ∧\n      ∀ N : ℕ, 2 ≤ N →\n        (∃ r : ℕ, N ≤ r ∧ (B r).ncard < (B (r + 1)).ncard) ∧\n        (∃ d : ℕ, N ≤ d ∧ (B (d + 1)).ncard < (B d).ncard)\n",
+    "state": "preparing",
+    "target_digest": "935ca4b1e8505e9b8b6e3d56bedf28cfa2e6102483d850f44a91049aaa82e8ba"
+  },
+  "target_id": "proposition"
+}

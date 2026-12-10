@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict condition 0 < s excludes the all-ones offset zero. Raw numbers smaller than j have been removed by the shift convention, and Fin 1 correctly handles a one-term sum whenever that length is considered.",
+      "clause": "positive-exception-offsets",
+      "conclusion": "Membership in the defined positive-offset set is precisely failure of the equation j+s = Σ f(i)^k for every assignment of positive bases. Equality with B k at the stable length identifies the same exceptions as the paper.",
+      "definitions": "The paper on page 2 defines representability using exactly j positive kth powers. Page 11 shifts raw exceptions n greater than j to n minus j, which is equivalent to testing j+s at positive s in Lean.",
+      "dependencies": "The formal expression uses Fin j and the finite sum over its inhabitants. The relevant source definitions are the exact-length representation on page 2 and the shifted exception chain on page 11.",
+      "hypotheses": "The restrictions 2 ≤ k and 1 ≤ J ≤ j come from the enclosing stabilization condition. Every base satisfies 0 < f i, and the function permits equal values at different indices as required.",
+      "nonvacuity": "There are admissible positive offsets and assignments of j positive bases for every positive j. For instance, all ones attain raw value j, and the set comprehension distinguishes representability from failure at positive offsets.",
+      "quantifiers": "For fixed natural k and j the comprehension ranges over every positive natural s. Its negated existential ranges over all functions from Fin j to the naturals, giving exactly j indexed bases.",
+      "scope_and_credit": "This clause translates the representation and shifted exception conventions of Benfield and Lippard. The set notation E_{j,k} is introduced in the frozen statement to denote that positive-offset set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest relevant exponent is two and the threshold may be one. Equality holds at the threshold itself. For k below two the family has no finiteness or stabilization constraints and those entries are outside the conjecture domain.",
+      "clause": "finite-stabilization",
+      "conclusion": "For every admissible exponent the same finite set B k equals the full positive-offset exception set at all lengths from its threshold onwards, implementing the eventual stability in the paper.",
+      "definitions": "Section 10.2 on page 11 explicitly defines B_k as the eventual constant value of the shifted exception sets. The Lean equality has the stable set on the left and that positive-offset comprehension on the right.",
+      "dependencies": "The mathematical definition uses Zenkin’s Theorem 1.1, the shifted exception chain and its stabilization as described in Section 10.2. The Lean target expresses this directly with Set.Finite and set equality.",
+      "hypotheses": "The only exponent restriction is k ≥ 2. The threshold is a positive natural length, matching the domain of positive j in the source. Finiteness and existence of the threshold are asserted obligations.",
+      "nonvacuity": "The target requires a concrete family and a threshold for each exponent. Theorem 1.1 supplies cofiniteness at sufficiently large fixed lengths, and Section 10.2 describes the descending chain and its eventual constant value.",
+      "quantifiers": "One family B : ℕ → Set ℕ is selected before the universal exponent quantifier. For every k ≥ 2 the set is finite and there is a positive J that works for every j ≥ J, with J allowed to vary with k.",
+      "scope_and_credit": "The original Conjecture 1.2 is related to finite stabilization and Section 10.2 explicitly supplies the stable-set definition for Conjecture 10.5. Zenkin is credited for Theorem 1.1, and Benfield and Lippard for the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first relevant tail N=2 is included and r=N is permitted. The next index r+1 is also at least two, and both cardinalities are finite natural numbers.",
+      "clause": "every-tail-rise",
+      "conclusion": "The strict inequality (B r).ncard < (B (r+1)).ncard asserts an adjacent increase. Its existence in every tail rules out an eventually nonincreasing sequence of sizes.",
+      "definitions": "The paper’s b_k is the size of its stable B_k. The Lean expression (B r).ncard is this size because the previous conjunct supplies finiteness for every relevant exponent.",
+      "dependencies": "The rise is understood using the standard equivalence between a nonincreasing sequence and the adjacent inequalities b_{r+1} ≤ b_r everywhere in the tail. The underlying counts use Mathlib Set.ncard.",
+      "hypotheses": "The admissible cutoff starts at two, the rise index is at least the cutoff, and both B r and B (r+1) are within the domain of finite stabilized sets.",
+      "nonvacuity": "There are arbitrarily large admissible cutoffs. The rise index is existentially required for each one and uses the same family B as the finite stabilization clause.",
+      "quantifiers": "For each natural cutoff N ≥ 2 there exists a natural rise index r ≥ N. Its witness is chosen after the cutoff, so the obligation applies to every arbitrarily late tail.",
+      "scope_and_credit": "This is the strict adjacent increase required by the wording never becomes monotone in Conjecture 10.5 on page 10. It is paired with a strict adjacent decrease in the same target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff N=2 and witness d=N are admitted. Natural addition by one preserves the exponent lower bound, ensuring ncard is applied to finite sets on both sides.",
+      "clause": "every-tail-fall",
+      "conclusion": "The inequality (B (d+1)).ncard < (B d).ncard asserts a strict adjacent fall. Together with a rise in every tail it rules out either form of eventual monotonicity.",
+      "definitions": "The cardinalities of B d and B (d+1) are the adjacent values of b_k from Section 10.1. Finiteness is guaranteed by the first conjunct of the same target.",
+      "dependencies": "A nondecreasing sequence is characterized by b_d ≤ b_{d+1} at all adjacent indices in the tail. Strict failure at some d supplies exactly the required fall, using finite natural cardinality.",
+      "hypotheses": "The enclosing universal cutoff restriction ensures d and d+1 are admissible exponents. The clause refers to the same family of stabilized positive-offset sets throughout.",
+      "nonvacuity": "For each cutoff this is a required witness rather than a conditional assertion about whether a fall exists. Its conjunction with the rise provides both types of strict change.",
+      "quantifiers": "For every natural cutoff N ≥ 2 a second existential witness d ≥ N is required in conjunction with the rise witness. The two indices may depend on N independently.",
+      "scope_and_credit": "The fall is the other half of Benfield and Lippard’s Conjecture 10.5. The fixed theorem BenfieldLippard.conjecture_10_5 proves both strict inequalities and stabilization in the same proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6f2c8b1077e640929f28e9965d9f038d6f5b5ad703269e350486c94ebadac446",
+  "repository": "lean4human/L4H-20261209-235308-3289-BenfieldLippardExceptionSetOscillation",
+  "reviewer_operation": "site-review-lPR8vs4XmDKBrdZ_WyriJMoowdfCUR1vAnVjOKQYNlg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full requested statement consists of the positive-offset definition, the family of finite eventual stable sets for every exponent at least two, and both adjacent strict changes in every tail. The source on page 2 defines exact-length positive-power representations and records Zenkin’s cofiniteness theorem. Page 11, Section 10.2, defines B_k as the eventual constant shifted exception set, and page 10, Conjecture 10.5, supplies the complete tail claim. Each of these obligations has a literal frozen README excerpt and a corresponding literal Target.lean fragment. The positive bounds, allowing repeated bases, exponent-dependent threshold and separate witnesses for rise and fall agree with the source and with the full fixed upstream proposition.",
+  "source_digest": "2920bfeb03603b0ec6e639f8439c9e594763b608d9c6a4b189c32c7748ae73d0",
+  "target_id": "proposition"
+}
