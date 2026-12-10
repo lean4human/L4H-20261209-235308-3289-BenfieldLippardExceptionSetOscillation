@@ -24,6 +24,30 @@
           "value": "猜想刻画指数增大时稳定缺失偏移集的基数变化，断言任一尾部中都出现严格上升和严格下降。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent and cutoff two are included, and J may equal one. At every positive length, offset zero corresponds to the all-ones representation, while smaller raw integers cannot be formed by j positive powers. The positive-offset domain therefore agrees with Section 10.2.",
+        "correspondence": {
+          "conclusion": "The proposition asserts that every tail has a strict adjacent rise and a strict adjacent fall in the cardinalities of the same stable sets. Both witnesses may depend on the cutoff and may occur at distinct indices.",
+          "correspondence": "Section 10.2 defines B_k as the eventual constant value of the positive shifted exception sets. This yields equality with the comprehended set in the target. A tail is nondecreasing precisely when it has no adjacent fall, and nonincreasing precisely when it has no adjacent rise. The two existential strict inequalities capture the full negative statement about monotone tails.",
+          "definitions": "The set comprehended in the Lean target is the set of strictly positive natural offsets s for which j+s has no representation by j positive integer kth powers. Its eventual stable value is B k and ncard is its cardinality on finite sets.",
+          "hypotheses": "All indices are natural numbers. Exponents and tail cutoffs start at two, the length threshold is positive and every length at least that threshold is covered. Each base is positive and repetition is permitted. Existence of the finite stable sets is part of the proposition.",
+          "reviewer": "site-review-lPR8vs4XmDKBrdZ_WyriJMoowdfCUR1vAnVjOKQYNlg",
+          "scope": "The target covers the full Conjecture 10.5 for every exponent at least two, with the eventual finite sets made explicit as in Section 10.2. Other predictions on maximum elements, cardinality ratios, parity, residual sets and g(1,k) have separate source locations.",
+          "source_statement": "Conjecture 10.5 in Section 10.1, printed page 10, states that the sequence of sizes of B_k for k = 2, 3, ... never becomes monotone. Section 1, page 2, and Section 10.2, page 11, supply the exact-length representation and eventual positive-offset definitions."
+        },
+        "dependencies": "The target uses Mathlib natural numbers, Fin, finite sums, sets, finiteness and natural cardinality. The paper cites Zenkin for eventual cofiniteness and uses the descending offset sets in Section 10.2. The existing proof adapter cites the fixed TrureTuring theorem whose proposition is textually identical to the frozen target body.",
+        "domains": "Natural numbers model the positive integer bases and offsets using explicit positivity, and model lengths and exponents using their lower bounds. Fin j indexes exactly j terms and Set.ncard counts the elements of each finite B k.",
+        "evidence": {
+          "audit_sha256": "23d05c9d7aae6a95c02d54903bea775eaad71a95b081969f2701789deca7f225",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6f2c8b1077e640929f28e9965d9f038d6f5b5ad703269e350486c94ebadac446"
+        },
+        "nonvacuity": "The domains contain admissible indices starting at two and lengths starting at one. The representation by j copies of one exists at raw value j, and the existence of finite stable sets is asserted as a conjunct, so neither tail condition is contingent on an arbitrary empty hypothesis.",
+        "preparer": "site-publication-35c21d472fc8e008daafdec9adaa85cd88022f89",
+        "reviewer": "site-review-lPR8vs4XmDKBrdZ_WyriJMoowdfCUR1vAnVjOKQYNlg",
+        "source_sha256": "2920bfeb03603b0ec6e639f8439c9e594763b608d9c6a4b189c32c7748ae73d0",
+        "target_digest": "935ca4b1e8505e9b8b6e3d56bedf28cfa2e6102483d850f44a91049aaa82e8ba"
+      },
       "source": {
         "authors": [
           "Brennan Benfield",
@@ -35,7 +59,7 @@
         "revision": "35c21d472fc8e008daafdec9adaa85cd88022f89",
         "sha256": "2920bfeb03603b0ec6e639f8439c9e594763b608d9c6a4b189c32c7748ae73d0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "935ca4b1e8505e9b8b6e3d56bedf28cfa2e6102483d850f44a91049aaa82e8ba"
     }
   }
